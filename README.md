@@ -1,66 +1,209 @@
+
 # SP Store | Sales Analytics
 
-An end-to-end Power BI retail analytics project designed to answer eight business requirements using interactive dashboards, Power Query, dimensional modeling and DAX.
+An end-to-end retail sales analytics project developed using Microsoft Power BI to transform raw sales data into actionable business insights through interactive dashboards, Power Query, dimensional modeling and DAX.
 
-## Tools and skills
+## Project Objectives
 
-- Microsoft Power BI Desktop, Excel, Power Query (M), DAX
-- Data cleaning, star schema, one-to-many relationships, field parameters, independent period comparisons and dashboard testing
+- Analyze retail sales and product performance.
+- Identify sales trends across different time periods.
+- Evaluate discounts and promotional strategies.
+- Compare business performance between selected periods.
+- Support data-driven business decisions.
 
-## Business requirements
+## Tools and Technologies
 
-1. Top and bottom five products by sales, profit and quantity.
-2. Daily, monthly, quarterly and annual sales trends.
-3. Relationship between sales and profit.
-4. Comparison of sales, profit and quantity across two user-selected periods.
-5. Average discount by discount category.
-6. Total number of orders.
-7. Filterable order-level transaction details.
-8. Sales by city.
+- Microsoft Power BI Desktop
+- Microsoft Excel
+- Power Query (M Language)
+- DAX (Data Analysis Expressions)
+- Data Cleaning and Transformation
+- Star Schema Data Modeling
+- Field Parameters
+- Interactive Data Visualization
 
-## Dashboard pages
+## Business Requirements
+
+1. Identify the top and bottom five products by sales, profit and quantity sold.
+2. Analyze daily, monthly, quarterly and annual sales trends.
+3. Visualize the relationship between sales and profit.
+4. Compare sales, profit and quantity between two user-selected periods.
+5. Calculate the average discount offered in each discount category.
+6. Calculate the total number of orders.
+7. Display filterable order-level transaction details.
+8. Analyze sales performance across different cities.
+
+## Dashboard Pages
 
 ### 1. Sales Overview
-Dynamic time granularity, order-level transaction details and city revenue rankings.
 
-![Sales overview](Screenshots/sales-overview.png)
+- Dynamic daily, monthly, quarterly and annual sales trends.
+- Detailed order-level transaction analysis.
+- City-wise revenue performance.
+- Interactive visual filtering.
+
+![Sales Overview](sales-overview.png)
 
 ### 2. Comparative & Order Analysis
-Independent date slicers, growth KPIs, period comparison charts, order count, average order value and customer count. The screenshot demonstrates the identical-period test (zero growth).
 
-![Comparative analysis](Screenshots/comparative-analysis.png)
+- Independent date range slicers.
+- Sales, profit and quantity growth percentages.
+- Period-wise performance comparison.
+- Total orders, average order value and customer count.
+- Identical-period validation demonstrating zero growth.
+
+![Comparative Analysis](comparative-analysis.png)
 
 ### 3. Product & Promotion Analysis
-Dynamic top/bottom five rankings, sales-versus-profit scatter plot and average discounts by promotion category.
 
-![Product and promotion analysis](Screenshots/product-promotion.png)
+- Dynamic top five and bottom five product rankings.
+- Revenue, profit and quantity-based metric selection.
+- Sales versus profit scatter plot.
+- Average discount analysis by promotion category.
 
-## Data preparation and model
+![Product and Promotion Analysis](product-promotion.png)
 
-Power Query was used to assign data types, trim and clean text, merge product data into the sales fact, add financial columns and append a no-promotion record. The model connects Fact_Sales to customer, product, date and promotion dimensions. Disconnected date selections support period comparisons; field parameters support dynamic visual selection.
+## Data Cleaning and Transformation
 
-![Data model](Screenshots/data-model.png)
+Power Query was used to prepare the raw dataset for analysis.
 
-## Calculation logic
+Key transformations included:
 
-- Revenue = units sold × unit price
-- Net sales = revenue − discount value
-- Estimated profit = net sales × 10% (faculty assumption)
-- Average order value = net sales / order count
-- Growth = (period 2 − period 1) / period 1, with zero-denominator handling recommended
+- Promoting column headers.
+- Correcting data types.
+- Renaming and removing unnecessary columns.
+- Trimming and cleaning text values.
+- Merging product data with sales transactions.
+- Creating custom financial columns.
+- Appending a No Promotion record.
+- Checking column quality and data consistency.
 
-## Findings and limitations
+## Data Modeling
 
-- Bhopal, Kanpur and Indore lead the displayed city revenue rankings.
-- Electronics products are prominent among revenue leaders; iPhone 14 leads the displayed quantity ranking with 281 units.
-- The comparison screenshot shows 3,510 orders, 50 customers and an average order value of approximately ₹34.85K.
-- The trend is displayed for 2020–2023; the source also contains a transaction in 2024. Totals may differ across date scopes.
-- Profit is an estimate, not actual accounting profit. Promotion effectiveness and the Buy 1 Get 1 Free discount convention require further validation.
+The project uses a Star Schema architecture to establish relationships between the central sales fact table and dimension tables.
 
-## Validation
+### Fact Table
 
-Manual checks covered dynamic rankings, time granularity, identical-period comparisons, financial calculations, navigation and filtering. The embedded Power BI model has not been independently executed outside Power BI Desktop.
+- Fact_Sales
 
-## Repository contents
+### Dimension Tables
 
-This public portfolio contains the README and dashboard/model screenshots. The original workbook and PBIX are intentionally excluded because they contain or may embed customer contact information. Share a sanitized version only after checking permissions and removing personal information from the underlying model.
+- Dim_Customers
+- Dim_Product
+- Dim_Date
+- Dim_Promotion
+
+### Supporting Tables
+
+- Period_1
+- Period_2
+- Product Metric
+- Sales Period
+
+One-to-many relationships support filtering across the model. Disconnected date tables enable independent period comparisons, while field parameters enable dynamic metric and time-granularity selection.
+
+![Data Model](data-model.png)
+
+## Key Calculation Logic
+
+| Metric | Calculation |
+|---|---|
+| Revenue | Units Sold × Unit Price |
+| Net Sales | Revenue − Discount Value |
+| Estimated Profit | Net Sales × 10% |
+| Average Order Value | Net Sales / Total Orders |
+| Growth Percentage | (Period 2 − Period 1) / Period 1 × 100 |
+
+Growth calculations should handle zero denominators safely.
+
+Profit is calculated using the faculty-provided assumption of a 10% margin on net sales.
+
+## Key Business Metrics
+
+| Metric | Value |
+|---|---:|
+| Total Orders | 3,510 |
+| Total Customers | 50 |
+| Total Products | 30 |
+| Product Categories | 8 |
+| Average Order Value | ₹34.85K |
+| Dashboard Pages | 3 |
+| Business Requirements Addressed | 8 |
+
+## Business Insights
+
+- Bhopal, Kanpur and Indore are among the highest revenue-generating cities.
+- Electronics products are prominent among the leading revenue-generating products.
+- Apple iPhone 14 leads the displayed quantity ranking with 281 units sold.
+- Discount categories range from 0% to 70%, including Buy 1 Get 1 Free promotions.
+- Independent period comparisons help identify changes in business performance.
+
+## Business Recommendations
+
+- Prioritize inventory availability for high-performing products.
+- Investigate lower-performing products and geographical markets.
+- Evaluate promotional effectiveness before increasing discount percentages.
+- Monitor sales trends regularly to support inventory and marketing decisions.
+- Collect actual cost information to improve profitability analysis.
+
+## Testing and Validation
+
+Manual functional testing covered:
+
+- Dynamic top and bottom five product rankings.
+- Sales period field parameters.
+- Independent date slicers.
+- Identical-period comparison with zero growth.
+- Financial calculations and currency formatting.
+- Dashboard navigation.
+- Visual interactions and transaction filtering.
+
+## Project Limitations
+
+- Profit is estimated using an assumed 10% margin rather than actual accounting costs.
+- The sales trend displays 2020–2023, while the source dataset also contains a transaction in 2024.
+- Totals may vary depending on the selected date scope.
+- Promotion effectiveness and the Buy 1 Get 1 Free discount convention require further validation.
+- The embedded Power BI model has not been independently executed outside Power BI Desktop.
+
+## Repository Structure
+
+    SP-Store-Sales-Analytics/
+    ├── README.md
+    ├── sales-overview.png
+    ├── comparative-analysis.png
+    ├── product-promotion.png
+    └── data-model.png
+
+## Data Privacy
+
+The original Excel dataset and Power BI PBIX file are excluded from this public repository because they contain or may embed customer contact information.
+
+Only sanitized project materials should be shared publicly after verifying data-sharing permissions.
+
+## Skills Demonstrated
+
+- Data Analysis
+- Business Intelligence
+- Data Cleaning
+- ETL
+- Power Query
+- DAX
+- Dimensional Modeling
+- Dashboard Development
+- KPI Analysis
+- Business Reporting
+- Data Storytelling
+- Functional Testing
+
+## Conclusion
+
+This project demonstrates an end-to-end business intelligence workflow, from raw data preparation and dimensional modeling to interactive dashboard development, functional validation and business insights.
+
+## Author
+
+**Mudrakola Manish**
+
+Aspiring Data Analyst | Power BI | SQL | Python | Business Intelligence
+
+GitHub: [MUDRAKOLAMANISH](https://github.com/MUDRAKOLAMANISH)
